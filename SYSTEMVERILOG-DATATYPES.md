@@ -9,6 +9,10 @@
     * [Packed](#packed)
     * [Unpacked](#Unpacked)
 - [UNION](#union)
+    * [UnionSyntax](#unionsyntax)
+- [ENUM](#enum)
+    * [EnumSyntax](#enumsyntax)
+    * [EnumMethods](#enummethods)
 ## **TYPEDEF**
 In SystemVerilog, typedef is used to give a new name to an existing data type. This can be useful when you have a complex data type that is used in multiple places in your code.
 ---
@@ -222,3 +226,75 @@ Unpacked structures are stored in memory as separate variables, with each member
         }<union_name>;
 
 ### **[Example](<https://github.com/NISHUNISARGA/SystemVerilog_Datatypes/blob/main/EX_union>)**
+---
+## **ENUM**
+An enumerated data type is a user-defined data type that consists of a set of named values, called enumerators. Enumerated data types are useful for defining a set of related values that have a specific meaning in a particular context.
+---
+### ENUMSyntax:
+    enum {
+        identifier_1=value,
+        identifier_2=value,
+        ...
+    }enum_name
+
+### **Example:**
+    enum {
+        slave_1 = 0001,
+        slave_2 = 0010,
+        slave_3 = 0100,
+        slave_4 = 1000,
+    }slave_sel;
+
+
+    enum { 
+        red,
+        green,
+        blue,
+        yellow,
+        white,
+        black 
+    } Colors;
+
+- The default value will be 0 for 1st name and for rest it will be incremented by 1.
+- In the above example by default variable will get the default value of 0,1,2,3,4,5 respectively from red.
+- The values can be set for the each names 
+- The values can be set for some of the names and not set for other names.
+- A name without a value is automatically assigned an increment of the value of the previous name.
+
+        enum { 
+            red = 3,
+            green,
+            blue,
+            yellow = 11,
+            white,
+            black = 20 
+        } Colors;
+
+- In the above example `red` is being assigned with 3, `yellow` with 11 and `black` with 20.
+- The `green` will take increment value of `red` i.e, 4 and `blue` will take increment value of `green` i.e, 5.
+-  The `white` will take increment value of `yellow` i.e, 12.
+
+### **Defining new data types as enumerated types**
+
+    typedef enum {
+        slave_1 = 0001,
+        slave_2 = 0010,
+        slave_3 = 0100,
+        slave_4 = 1000,
+    }slave_sel;
+
+### **EnumMethods:**
+
+        Method   	 |                 Description
+    -----------------|--------------------------------------------------------------------------
+        first()	     |   returns the value of the first member of the enumeration
+        last()	     |   returns the value of the last member of the enumeration
+        next()	     |   returns the value of the next member of the enumeration
+        next(N)	     |   returns the value of the next Nth member of the enumeration
+        prev()	     |   returns the value of the previous member of the enumeration
+        prev(N)	     |   returns the value of the previous Nth member of the enumeration
+        num()	     |    returns the number of elements in the given enumeration
+        name()	     |   returns the string representation of the given enumeration value
+
+### **[Example1](<https://github.com/NISHUNISARGA/SystemVerilog_Datatypes/blob/main/EX_enum_1>)**
+### **[Example2](<https://github.com/NISHUNISARGA/SystemVerilog_Datatypes/blob/main/EX_enum_2>)**
